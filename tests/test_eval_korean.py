@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""korean-voice-kit 핵심 스크립트 회귀 테스트 스위트."""
+"""korean-writing-kit 핵심 스크립트 회귀 테스트 스위트."""
 
 import io
 import subprocess
