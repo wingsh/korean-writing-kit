@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "description": "한국어 7대 장르별 참고 기준선 및 보조 경고 임계값 (단일 진실 원천)",
+    "version": "3.0.1",
+    "methodology": "헤더(#)·코드블록·표를 제외한 본문에서 마크다운 문법을 걷어낸 뒤, 문장 분리(마침표·물음표·느낌표·말줄임표 기준, 소수점 예외)로 문자 수 분포와 상위 3개 끝맺음(끝 2글자 문자열 기준, 형태소 분석 아님) 비중을 집계합니다. 경고 임계값은 이상적 목표치가 아니라 지나친 단조로움이나 보고서체 쏠림을 한 번 살펴보는 경험적 보조 신호입니다.",
+    "notice": "수치를 맞추기 위해 문장을 억지로 늘리거나 줄이지 마세요. 맞춤법 오류는 정규식으로 검사할 수 없으므로 별도 한국어 맞춤법 검사기를 먼저 사용하는 것을 권장합니다.",
+    "baseline_bands": {
+      "description": "자연스러운 한국어 산문(에세이 단문 구간)과 보고서체 상한선(도서·공문서 구간)의 양끝 참고 밴드",
+      "short_sentence_ratio_ref_pct": [
+        8.0,
+        20.0
+      ],
+      "geot_gata_sentence_ratio_alert_pct": 15.0,
+      "geotida_sentence_ratio_alert_pct": 10.0,
+      "e_daehan_per_10k_alert": 15.0,
+      "min_chars_for_per_10k_density": 2000,
+      "bureaucratic_mean_len_alert": 87.0,
+      "bureaucratic_long100_ratio_alert_pct": 30.0
+    }
+  },
+  "genres": {
+    "blog": {
+      "label": "블로그·칼럼·교양산문",
+      "monotone_std_alert": 15.0,
+      "ending_repeat_alert": 60.0,
+      "conn_ratio_alert": 22.0,
+      "short_sentence_alert_pct": 40.0,
+      "allow_period_omission": false,
+      "check_short_sentence": true,
+      "check_bureaucratic": true,
+      "check_inline_links": true,
+      "check_geotida": true,
+      "sample_source": "AI Hub '도서자료 요약' 인문·예술·사회 253문단(1,576문장, 보고서·교양서 상한 참고) 및 '에세이 글 평가' 684편(단문 산문 참고)",
+      "reference_note": "도서 교양산문 표본 평균 76.7자 ± 42.0자(보고서체 성향 포함) — 일반 블로그는 이보다 가벼운 호흡을 권장하며 87자 초과 시 보고서체 경보"
+    },
+    "sports-blog": {
+      "label": "스포츠 블로그·경기/선수 분석",
+      "monotone_std_alert": 14.0,
+      "ending_repeat_alert": 60.0,
+      "conn_ratio_alert": 20.0,
+      "short_sentence_alert_pct": 40.0,
+      "allow_period_omission": false,
+      "check_short_sentence": true,
+      "check_bureaucratic": true,
+      "check_inline_links": true,
+      "check_geotida": true,
+      "sample_source": "별도 실측 표본 없음 (산문 보조 경고 임계값 적용)",
+      "reference_note": "경기 리뷰·인터뷰·인물 비하인드 등 소재에 따라 호흡이 다름 (단조로움·보고서체 보조 신호만 사용)"
+    },
+    "sns": {
+      "label": "SNS·스레드·짧은 일상글",
+      "monotone_std_alert": 5.0,
+      "ending_repeat_alert": 70.0,
+      "conn_ratio_alert": 18.0,
+      "short_sentence_alert_pct": null,
+      "allow_period_omission": true,
+      "check_short_sentence": false,
+      "check_bureaucratic": false,
+      "check_inline_links": false,
+      "check_geotida": false,
+      "sample_source": "AI Hub '한국어 SNS' 500대화(8,038발화) 및 '주제별 텍스트 일상 대화' 200파일(4,416발화) 집계",
+      "reference_note": "표본 집계: 평균 10.2~16.4자 ± 8.3~9.0자, 마침표 생략 47.9~83.5%"
+    },
+    "empathy": {
+      "label": "공감·에세이·커뮤니티 소통",
+      "monotone_std_alert": 10.0,
+      "ending_repeat_alert": 65.0,
+      "conn_ratio_alert": 22.0,
+      "short_sentence_alert_pct": 45.0,
+      "allow_period_omission": false,
+      "check_short_sentence": true,
+      "check_bureaucratic": false,
+      "check_inline_links": false,
+      "check_geotida": true,
+      "sample_source": "AI Hub '공감형 대화'·'페르소나 대화' 샘플 33발화 (소표본 참고치)",
+      "reference_note": "소표본 집계: 평균 50.4자 ± 18.7자 (표본이 작아 참고용으로만 사용)"
+    },
+    "summary": {
+      "label": "요약·브리핑·뉴스레터",
+      "monotone_std_alert": 8.0,
+      "ending_repeat_alert": 65.0,
+      "conn_ratio_alert": 15.0,
+      "short_sentence_alert_pct": 45.0,
+      "allow_period_omission": false,
+      "check_short_sentence": true,
+      "check_bureaucratic": false,
+      "check_inline_links": false,
+      "check_geotida": true,
+      "sample_source": "AI Hub '한국어 대화 요약' 500건 및 '도서자료 요약' 인문·예술·사회 요약문 253건 집계",
+      "reference_note": "표본 집계: 평균 41.7~61.1자 ± 15.0~27.2자, 문두 접속사 6.0%"
+    },
+    "business": {
+      "label": "비즈니스·안내·고객 소통",
+      "monotone_std_alert": 6.0,
+      "ending_repeat_alert": 70.0,
+      "conn_ratio_alert": 18.0,
+      "short_sentence_alert_pct": null,
+      "allow_period_omission": false,
+      "check_short_sentence": false,
+      "check_bureaucratic": false,
+      "check_inline_links": false,
+      "check_geotida": false,
+      "sample_source": "AI Hub '용도별 목적대화 데이터' 100파일 상담원 발화 895건 집계",
+      "reference_note": "표본 집계: 평균 23.9자 ± 9.5자, 간결 안내 어미 중심"
+    },
+    "youtube-script": {
+      "label": "유튜브·쇼츠·나레이션 대본",
+      "monotone_std_alert": 8.0,
+      "ending_repeat_alert": 65.0,
+      "conn_ratio_alert": 18.0,
+      "short_sentence_alert_pct": null,
+      "allow_period_omission": true,
+      "check_short_sentence": false,
+      "check_bureaucratic": false,
+      "check_inline_links": false,
+      "check_geotida": false,
+      "sample_source": "별도 실측 표본 없음 (구어 발화 호흡 기반 경험적 보조 기준)",
+      "reference_note": "한 숨에 소리 내어 읽히는 구어 발화 호흡 참고"
+    }
+  }
+}
